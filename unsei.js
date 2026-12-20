@@ -15,8 +15,8 @@ const CSS = `
 .unsei{margin-top:1.6rem;display:grid;gap:1.2rem}
 .unsei h2{font-size:1.15rem;letter-spacing:.15em;font-weight:500;text-align:center;color:var(--accent,#d8b077);margin:.6rem 0 0}
 .unsei .u-card{background:var(--panel,rgba(255,255,255,.045));border:1px solid var(--panel-border,rgba(230,220,200,.18));border-radius:14px;padding:1.4rem 1.4rem 1.3rem;backdrop-filter:blur(6px)}
-.unsei .u-when{font-size:.85rem;color:var(--sub,#93a0b8);letter-spacing:.08em;display:flex;flex-wrap:wrap;gap:.3rem .8rem;align-items:baseline}
-.unsei .u-when b{font-size:1.25rem;color:var(--ink,#efe7d6);font-weight:500;letter-spacing:.15em}
+.unsei .u-when{font-size:1.15rem;color:var(--ink,#efe7d6);letter-spacing:.08em;display:flex;flex-wrap:wrap;gap:.2rem .8rem;align-items:baseline}
+.unsei .u-when small{font-size:.82rem;color:var(--sub,#93a0b8);letter-spacing:.1em}
 .unsei .u-theme{font-size:1.2rem;line-height:1.5;margin:.6rem 0 .5rem;color:var(--accent,#d8b077)}
 .unsei .u-text{margin:0;font-size:.98rem;line-height:1.95}
 .unsei .u-badge{display:inline-block;margin-top:.8rem;font-size:.85rem;border-radius:999px;padding:.15rem .8rem}
@@ -71,9 +71,9 @@ function currentSetsuMonth(now) {
   return { month: sm, start: { y: s.y, m: s.m, d: s.d }, end: addDays(n.y, n.m, n.d, -1), setsu: s };
 }
 
-function card(when, kanshi, f, badge) {
+function card(when, sub, f, badge) {
   return `<section class="u-card">
-    <div class="u-when">${esc(when)}<b>${esc(kanshi)}</b></div>
+    <div class="u-when">${esc(when)}<small>${esc(sub)}</small></div>
     <div class="u-theme">${esc(TSUHEN_TEXTS[f.tsuhen].theme)}</div>
     <p class="u-text">${esc(hitokotoText(f))}</p>
     ${badge || ''}
@@ -131,10 +131,10 @@ export function renderUnsei(el, nicchu, now = new Date()) {
 
   el.innerHTML = `<div class="unsei">
     <h2>今月と今日の運勢</h2>
-    ${card(`${sm.month}月の運勢（${range}）`, mk, mf)}
-    ${card(`今日 ${tm}月${td}日（${WD[now.getDay()]}）の運勢`, dk, df, badge)}
+    ${card(`◇今月（${sm.month}月）の運勢`, `${range}　${mk}`, mf)}
+    ${card(`◇今日（${tm}月${td}日（${WD[now.getDay()]}））の運勢`, dk, df, badge)}
     <section class="u-card">
-      <div class="u-when">${sm.month}月の気になる日<b>${range}</b></div>
+      <div class="u-when">◇今月（${sm.month}月）の気になる日<small>${range}</small></div>
       <div class="u-cal">${cells}</div>
       <div class="u-list">
         <div><h3>ちょっといい日</h3>${good || '<p class="u-text">今月はありません。</p>'}</div>
