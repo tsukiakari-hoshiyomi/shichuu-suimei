@@ -377,6 +377,9 @@
       <p class="daykanshi-text" id="daykanshi-text"></p>
       <a class="note-link" href="https://note.com/miiwa_uranai/n/n61c9fb80aa15" target="_blank" rel="noopener noreferrer">詳細はこちら（note）へ →</a>
     </div>
+
+    <!-- 今月と今日の運勢（unsei.js が中身を作る） -->
+    <div id="unsei"></div>
   </div>
 
   <footer>
@@ -387,6 +390,7 @@
 <script type="module">
 import { calcMeishiki, gogyouOfKan, gogyouOfShi, KAN_YOMI, SHI_YOMI } from './meishiki.js';
 import { KANSHI_TEXT } from './kanshi-text.js';
+import { renderUnsei } from './unsei.js';
 
 const form = document.getElementById('form');
 const errorBox = document.getElementById('error');
@@ -480,6 +484,7 @@ form.addEventListener('submit', (e) => {
     renderTenchuRow(r);
     renderChusatsu(r);
     renderDayKanshi(r);
+    renderUnsei(document.getElementById('unsei'), r.dayKanshi);
     resultBox.style.display = 'block';
   } catch (err) {
     errorBox.textContent = `計算中にエラーが発生しました：${err.message}`;
